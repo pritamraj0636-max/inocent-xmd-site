@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INOCENT XMD</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#ffffff;--bg:#050505;--panel:#0a0a0a;--text:#e8e8e8;--dim:#8a8a8a;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.7;padding:16px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
+.term{max-width:720px;margin:0 auto;border:1px solid #4a4a4a;border-radius:10px;background:var(--panel);box-shadow:0 0 30px rgba(255,255,255,.15);overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid #333;background:#111}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--accent);opacity:.9}
+.bar i:nth-child(2){opacity:.55}.bar i:nth-child(3){opacity:.25}
+.bar span{margin-left:auto;color:var(--dim);font-size:12px}
+.body{padding:22px 18px}
+h1{font-size:clamp(26px,7vw,40px);margin:0 0 4px;color:var(--accent);font-weight:600;letter-spacing:.5px;text-shadow:0 0 12px rgba(255,255,255,.5)}
+.cursor{display:inline-block;width:.55em;height:1em;background:var(--accent);vertical-align:-.12em;margin-left:6px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tag{color:var(--dim);margin:0 0 20px}
+h2{font-size:19px;color:var(--accent);margin:0 0 14px;font-weight:600}
+h2::before{content:"$ ";color:var(--dim)}
+.feat{margin:0 0 14px}
+.feat b{color:#fff}.feat .ok{color:var(--accent);margin-right:10px}.feat .sep{color:#553}
+.feat p{margin:0 0 0 52px;color:var(--dim)}
+hr{border:0;border-top:1px dashed #4a4a4a;margin:26px 0}
+.box{border:1px solid #555;border-radius:6px;padding:18px;background:#070707}
+.hint{color:var(--dim);margin:0 0 12px}.hint::before{content:"# ";color:var(--accent)}
+input{width:100%;background:#000;border:1px solid #666;border-radius:5px;color:var(--accent);font:inherit;font-size:18px;padding:13px 14px;outline:none}
+input:focus-visible{border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+button{width:100%;margin-top:12px;background:var(--accent);color:#000;border:0;border-radius:5px;font:inherit;font-weight:600;padding:13px;cursor:pointer;box-shadow:0 0 18px rgba(255,255,255,.4)}
+button:disabled{opacity:.6;cursor:wait}
+#out{margin-top:16px;text-align:center;min-height:1.7em;color:var(--dim)}
+#out.code{color:var(--accent);font-size:30px;font-weight:600;letter-spacing:4px;text-shadow:0 0 12px rgba(255,255,255,.6)}
+#out.err{color:#bbbbbb}
+.note{color:var(--dim);margin:14px 0 0}.note::before{content:"// ";color:#666}
+.steps p{margin:0 0 8px}.steps em{font-style:normal;color:var(--accent);margin-right:10px}
+footer{color:var(--dim);font-size:13px}footer::before{content:"-- ";color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+</style>
+</head>
+<body>
+<main class="term">
+  <div class="bar"><i></i><i></i><i></i><span>inocent-xmd ~ bash</span></div>
+  <div class="body">
+    <h1>INOCENT XMD<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="tag">WhatsApp bot, seedha aapke number se.</p>
+
+    <div class="feat"><span class="ok">[OK]</span><b>Owner controls</b> <span class="sep">::</span>
+      <p>Sudo list se sirf bharose ke log bot chala sakte hain.</p></div>
+    <div class="feat"><span class="ok">[OK]</span><b>Hamesha online</b> <span class="sep">::</span>
+      <p>Server par 24 ghante chalne ke liye bana hai.</p></div>
+
+    <hr>
+    <h2>Pairing code lo</h2>
+    <div class="box">
+      <p class="hint">Apna WhatsApp number country code ke saath likho, bina + ya space ke.</p>
+      <input id="num" type="tel" inputmode="numeric" autocomplete="tel" placeholder="918178328965" aria-label="WhatsApp number">
+      <button id="go" type="button">[ Code banao ]</button>
+      <div id="out" role="status" aria-live="polite"></div>
+    </div>
+    <p class="note">Ye form tabhi kaam karega jab bot server aur tunnel chal rahe hon.</p>
+
+    <hr>
+    <h2>Code kaise lagayein</h2>
+    <div class="steps">
+      <p><em>01&gt;</em>WhatsApp kholo, Linked Devices par jao.</p>
+      <p><em>02&gt;</em>Link a Device dabao, phir "Link with phone number" chuno.</p>
+      <p><em>03&gt;</em>Upar mila code daalo.</p>
+    </div>
+    <p class="note">Sirf apna number use karo. Ye code se bot aapke WhatsApp se jud jaata hai.</p>
+
+    <hr>
+    <footer>INOCENT XMD. WhatsApp se iska koi official rishta nahi hai.</footer>
+  </div>
+</main>
+
+<script>
+// Apne bot server (tunnel) ka link yahan daalo, bina last slash ke.
+const API_BASE = "";
+// Endpoint aapke bot ke hisaab se badlo. Response JSON me { "code": "XXXX-XXXX" } hona chahiye.
+const PAIR_PATH = "/pair?number=";
+
+const num = document.getElementById("num");
+const go = document.getElementById("go");
+const out = document.getElementById("out");
+
+function show(msg, cls){ out.textContent = msg; out.className = cls || ""; }
+
+go.addEventListener("click", async () => {
+  const n = num.value.replace(/[^0-9]/g, "");
+  if (n.length < 8) return show("Sahi number likho, country code ke saath.", "err");
+  if (!API_BASE) return show("Server abhi jura nahi hai. Bot server chalu karke API_BASE mein link daalo.");
+  go.disabled = true; show("Code ban raha hai...");
+  try {
+    const r = await fetch(API_BASE + PAIR_PATH + encodeURIComponent(n));
+    const d = await r.json();
+    if (d.code) show(d.code, "code"); else show(d.error || "Code nahi mila. Dobara try karo.", "err");
+  } catch (e) {
+    show("Server se connect nahi ho paaya.", "err");
+  }
+  go.disabled = false;
+});
+</script>
+</body>
+</html>
